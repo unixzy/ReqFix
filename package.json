@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "ReqFix – Campus Maintenance Request System",
   "main": "index.js",
- "scripts": {
-  "start": "node app.js",
-  "dev": "nodemon app.js"
+   "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "db:seed": "node database/seed.js"
   },
   "repository": {
     "type": "git",
