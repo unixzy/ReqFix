@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1><%= heading %></h1>
+  <p class="muted">Signed in as <%= currentUser.full_name %> (<%= currentUser.role %>)</p>
+  <p><%= message %></p>
+</div>
+<%- include('partials/footer') %>

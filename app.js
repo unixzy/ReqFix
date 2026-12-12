@@ -4,7 +4,7 @@ const session = require('express-session');
 const path = require('path');
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
-const { requireLogin } = require('./middleware/auth');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,8 +32,25 @@ app.get('/', (req, res) => {
 
 app.use('/', authRoutes);
 
-app.get('/dashboard', requireLogin, (req, res) => {
-  res.render('dashboard', { title: 'Dashboard' });
+app.use('/', dashboardRoutes);
+
+app.use((req, res) => {
+  res.status(404).render('error', {
+    title: 'Page not found',
+    code: 404,
+    heading: 'Page not found',
+    message: "The page you're looking for doesn't exist."
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('error', {
+    title: 'Something went wrong',
+    code: 500,
+    heading: 'Something went wrong',
+    message: 'Please try again in a moment.'
+  });
 });
 
 app.listen(PORT, () => {

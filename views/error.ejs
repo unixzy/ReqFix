@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="card">
+  <p class="muted"><%= code %></p>
+  <h1><%= heading %></h1>
+  <p><%= message %></p>
+  <a class="btn" href="<%= currentUser ? '/dashboard' : '/login' %>">Go back</a>
+</div>
+<%- include('partials/footer') %>
