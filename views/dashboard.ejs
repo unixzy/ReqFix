@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1>Welcome, <%= currentUser.full_name %></h1>
+  <p class="muted">Signed in as <%= currentUser.email %> (<%= currentUser.role %>)</p>
+  <p>Your dashboard will appear here in a later step.</p>
+</div>
+<%- include('partials/footer') %>
