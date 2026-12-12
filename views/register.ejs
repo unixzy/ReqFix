@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1>Create account</h1>
+  <% if (errors.length) { %>
+    <div class="alert error" role="alert">
+      <ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
+    </div>
+  <% } %>
+  <form method="post" action="/register" novalidate>
+    <div class="field">
+      <label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" required value="<%= values.full_name || '' %>">
+    </div>
+    <div class="field">
+      <label for="email">School email</label>
+      <input id="email" name="email" type="email" required aria-describedby="email-hint" value="<%= values.email || '' %>">
+      <div id="email-hint" class="hint">Only @my.cspc.edu.ph addresses are accepted.</div>
+    </div>
+    <div class="field">
+      <label for="user_type">Position</label>
+      <select id="user_type" name="user_type" required>
+        <option value="">Choose one</option>
+        <option value="student" <%= values.user_type === 'student' ? 'selected' : '' %>>Student</option>
+        <option value="faculty" <%= values.user_type === 'faculty' ? 'selected' : '' %>>Faculty</option>
+        <option value="non_teaching_staff" <%= values.user_type === 'non_teaching_staff' ? 'selected' : '' %>>Non-Teaching Staff</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required minlength="8" aria-describedby="pw-hint">
+      <div id="pw-hint" class="hint">At least 8 characters.</div>
+    </div>
+    <div class="field">
+      <label for="confirm_password">Confirm password</label>
+      <input id="confirm_password" name="confirm_password" type="password" required>
+    </div>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="/login">Log in</a></p>
+</div>
+<%- include('partials/footer') %>

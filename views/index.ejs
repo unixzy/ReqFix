@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %> · Campus Maintenance Request System</title>
-</head>
-<body>
-  <main>
-    <h1><%= title %></h1>
-    <p>Campus Maintenance Request System</p>
-  </main>
-</body>
-</html>
+<%- include('partials/header') %>
+<div class="card">
+  <h1>ReqFix</h1>
+  <p class="muted">Campus Maintenance Request System</p>
+  <% if (currentUser) { %>
+    <a class="btn" href="/dashboard">Go to dashboard</a>
+  <% } else { %>
+    <a class="btn" href="/login">Log in</a>
+    <p class="muted">New here? <a href="/register">Create an account</a></p>
+  <% } %>
+</div>
+<%- include('partials/footer') %>
