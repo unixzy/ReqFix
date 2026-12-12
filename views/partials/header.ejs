@@ -14,7 +14,9 @@
     <a class="brand" href="/">ReqFix</a>
     <nav aria-label="Main">
       <% if (currentUser) { %>
-        <a href="/dashboard">Dashboard</a>
+        <% if (currentUser.role === 'requester') { %><a href="/requests">My requests</a><% } %>
+        <% if (currentUser.role === 'technician') { %><a href="/technician">My jobs</a><% } %>
+        <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
         <form method="post" action="/logout"><button type="submit" class="link-btn">Log out</button></form>
       <% } else { %>
         <a href="/login">Log in</a>
